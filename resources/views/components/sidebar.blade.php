@@ -12,6 +12,11 @@
             </a>
         </div>
         <ul class="sidebar-menu">
+            @if (auth()->user()->is_super_admin)
+            <li class="menu-header">{{ __('Super Admin') }}</li>
+            <x-sidebar-link route="admin.dashboard" icon="chart-line" active="admin.dashboard">{{ __('Ringkasan') }}</x-sidebar-link>
+            <x-sidebar-link route="admin.tenants.index" icon="store">{{ __('Daftar Cafe') }}</x-sidebar-link>
+            @else
             <li class="menu-header">{{ __('Overview') }}</li>
             <x-sidebar-link route="home" icon="chart-line">{{ __('Dashboard') }}</x-sidebar-link>
 
@@ -33,6 +38,11 @@
             @if (Route::has('reports.index') && Gate::has('view-reports') && auth()->user()->can('view-reports'))
                 <li class="menu-header">{{ __('Laporan') }}</li>
                 <x-sidebar-link route="reports.index" icon="chart-bar">{{ __('Semua Laporan') }}</x-sidebar-link>
+            @endif
+            @can('manage-subscription')
+                <li class="menu-header">{{ __('Cafe') }}</li>
+                <x-sidebar-link route="subscription.index" icon="crown">{{ __('Langganan & Cafe') }}</x-sidebar-link>
+            @endcan
             @endif
         </ul>
     </aside>

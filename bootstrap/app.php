@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Middleware\EnsureSubscriptionActive;
+use App\Http\Middleware\EnsureSuperAdmin;
+use App\Http\Middleware\EnsureUserHasRole;
+use App\Http\Middleware\SetCurrentTenant;
 use App\Http\Responses\ApiResponse;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
@@ -8,6 +12,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -22,8 +27,16 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'role' => \App\Http\Middleware\EnsureUserHasRole::class,
+            'role' => EnsureUserHasRole::class,
+            'tenant' => SetCurrentTenant::class,
+            'subscribed' => EnsureSubscriptionActive::class,
+            'super-admin' => EnsureSuperAdmin::class,
         ]);
+
+        // Tenant harus ditetapkan SEBELUM route model binding, supaya {product} dsb. ikut terfilter.
+        foreach ([SetCurrentTenant::class, EnsureSuperAdmin::class] as $class) {
+            $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: $class);
+        }
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Semua error di /api/* dikembalikan dalam format ApiResponse {success, message, errors}.

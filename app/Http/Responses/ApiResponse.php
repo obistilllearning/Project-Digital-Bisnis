@@ -16,11 +16,12 @@ class ApiResponse
         ], $status);
     }
 
-    public static function error(string $message, int $status = 400, array $errors = []): JsonResponse
+    public static function error(string $message, int $status = 400, array $errors = [], ?string $code = null): JsonResponse
     {
         return response()->json([
             'success' => false,
             'message' => $message,
+            'code' => $code, // kode untuk dibaca aplikasi, mis. SUBSCRIPTION_EXPIRED
             'errors' => $errors ?: null,
         ], $status);
     }

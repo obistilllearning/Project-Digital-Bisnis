@@ -10,7 +10,9 @@
         :subtitle="__(':total transaksi · pendapatan :revenue', ['total' => number_format($orders->total(), 0, ',', '.'), 'revenue' => rupiah($totalRevenue)])"
         :breadcrumbs="[['label' => __('Dashboard'), 'url' => route('home')], ['label' => __('Pesanan')]]">
         <x-slot:actions>
+            @if (app(App\Tenancy\CurrentTenant::class)->get()->canExport())
             <x-button :href="route('order.export', request()->query())" variant="outline-success" icon="file-excel">{{ __('Export Excel') }}</x-button>
+            @endif
         </x-slot:actions>
     </x-page-header>
 

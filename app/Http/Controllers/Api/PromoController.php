@@ -8,6 +8,7 @@ use App\Http\Resources\PromoResource;
 use App\Http\Responses\ApiResponse;
 use App\Models\Product;
 use App\Models\Promo;
+use App\Tenancy\TenantRule;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -92,7 +93,7 @@ class PromoController extends Controller
             'code' => ['required', 'string', 'max:50'],
             'subtotal' => ['required', 'integer', 'min:0'],
             'items' => ['nullable', 'array'],
-            'items.*.product_id' => ['required_with:items', 'integer', 'exists:products,id'],
+            'items.*.product_id' => ['required_with:items', 'integer', TenantRule::exists('products')],
             'items.*.quantity' => ['required_with:items', 'integer', 'min:1'],
         ]);
 

@@ -94,7 +94,11 @@
         </div>
     </div>
 
-    @if (count($exportFormats))
+    @if (count($exportFormats) && ! auth()->user()->can('export-reports'))
+        <div class="border-top pt-3 mt-3 text-end small text-muted"><i class="fas fa-lock me-1"></i>{{ __('Export laporan tersedia di paket Basic dan Pro.') }}
+            @can('manage-subscription')<a href="{{ route('subscription.index') }}">{{ __('Upgrade paket') }}</a>@endcan
+        </div>
+    @elseif (count($exportFormats))
         <div class="d-flex flex-wrap gap-2 justify-content-end border-top pt-3 mt-3">
             @foreach ($exportFormats as $format)
                 <a href="{{ $action }}?{{ http_build_query(array_merge(request()->except(['page', 'export']), ['export' => $format])) }}"

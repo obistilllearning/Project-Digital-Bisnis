@@ -2,17 +2,21 @@
 
 namespace App\Models;
 
+use App\Tenancy\BelongsToTenant;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 class Promo extends Model
 {
-    use HasFactory;
+    use BelongsToTenant, HasFactory;
 
     const TYPE_PERCENT = 'percent';
+
     const TYPE_RUPIAH = 'rupiah';
+
     const TYPE_B1G1 = 'b1g1';
 
     const TYPES = [self::TYPE_PERCENT, self::TYPE_RUPIAH, self::TYPE_B1G1];
@@ -84,7 +88,7 @@ class Promo extends Model
     /** live | scheduled | expired | inactive */
     public function status(?\DateTimeInterface $now = null): string
     {
-        $now = $now ? \Illuminate\Support\Carbon::instance($now) : now();
+        $now = $now ? Carbon::instance($now) : now();
 
         if (! $this->active) {
             return 'inactive';

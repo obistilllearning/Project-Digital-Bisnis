@@ -6,6 +6,7 @@ use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
 use App\Actions\Fortify\UpdateUserProfileInformation;
+use App\Models\Plan;
 use App\Models\User;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -27,6 +28,7 @@ class FortifyServiceProvider extends ServiceProvider
     {
         // View custom (Bahasa Indonesia) — didesain ulang di Step 04.
         Fortify::loginView(fn () => view('pages.auth.login'));
+        Fortify::registerView(fn () => view('pages.auth.register', ['plans' => Plan::orderBy('sort_order')->get()]));
         Fortify::requestPasswordResetLinkView(fn () => view('pages.auth.forgot-password'));
         Fortify::resetPasswordView(fn ($request) => view('pages.auth.reset-password', ['request' => $request]));
 

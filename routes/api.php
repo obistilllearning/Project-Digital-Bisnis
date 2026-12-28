@@ -9,19 +9,27 @@ use App\Http\Controllers\Api\PromoController;
 use App\Http\Controllers\Api\RefundController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\TaxController;
+use App\Http\Controllers\Api\TenantController;
 use Illuminate\Support\Facades\Route;
 
 // Publik
 Route::post('login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+Route::post('register', [TenantController::class, 'register'])->middleware('throttle:5,1'); // daftar cafe baru
+Route::get('plans', [TenantController::class, 'plans']);
 Route::get('privacy', fn () => response()->view('legal.privacy')->header('Content-Type', 'text/html; charset=UTF-8'));
 
-Route::middleware('auth:sanctum')->group(function () {
-    // Auth
-    Route::post('logout', [AuthController::class, 'logout']);
+Route::post('logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
+
+// Tetap bisa dipakai walau langganan habis
+Route::middleware(['auth:sanctum', 'tenant'])->group(function () {
     Route::get('me', [AuthController::class, 'me']);
     Route::get('user', [AuthController::class, 'me']); // legacy compat
     Route::delete('account', [AuthController::class, 'deleteAccount']);
+    Route::get('subscription', [TenantController::class, 'show']);
+});
 
+// Data cafe: terisolasi per tenant; langganan habis = hanya bisa membaca
+Route::middleware(['auth:sanctum', 'tenant', 'subscribed'])->group(function () {
     // Produk
     Route::apiResource('products', ProductController::class)->only(['index', 'show', 'store', 'update']);
     Route::post('products/{product}', [ProductController::class, 'update'])->whereNumber('product'); // multipart workaround

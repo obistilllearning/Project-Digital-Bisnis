@@ -16,6 +16,9 @@ class UserResource extends JsonResource
             'phone' => $this->phone,
             'roles' => $this->roles,
             'avatar_url' => $this->avatar_url,
+            'tenant_id' => $this->tenant_id,
+            // Hanya untuk akun yang sedang login (login/me/register), bukan daftar kasir di pesanan.
+            'tenant' => $this->when($request->is('api/login', 'api/register', 'api/me', 'api/user'), fn () => new TenantResource($this->tenant)),
         ];
     }
 }

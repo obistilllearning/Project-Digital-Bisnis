@@ -8,7 +8,6 @@ use App\Reports\SalesReport;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Maatwebsite\Excel\Excel as ExcelFormat;
 use Maatwebsite\Excel\Facades\Excel;
@@ -99,6 +98,8 @@ class ReportController extends Controller
 
     private function exportResponse(SalesReport $report, string $type, string $format): Response
     {
+        abort_unless(auth()->user()->can('export-reports'), 403, __('Export laporan tidak tersedia di paket Anda. Upgrade paket untuk memakainya.'));
+
         $table = $report->table($type);
         $name = 'laporan-'.$type.'-'.$report->from->format('Ymd').'-'.$report->to->format('Ymd');
         $viewData = $table + ['from' => $report->from, 'to' => $report->to, 'type' => $type];

@@ -177,3 +177,9 @@ body[data-theme="dark"] .progress { background: #334155; }
 
 /* ---- Logo Kasivo di halaman login ---- */
 .auth-logo { height: 84px; width: auto; object-fit: contain; }
+
+/* Pilihan paket di form pendaftaran */
+.plan-option { display: block; height: 100%; padding: 1rem; border: 1px solid #E5E7EB; border-radius: 8px; cursor: pointer; }
+.plan-option:hover { border-color: var(--primary-500); }
+.btn-check:checked + .plan-option { border-color: var(--primary-600); background: #EFF6FF; box-shadow: 0 0 0 1px var(--primary-600); }
+.btn-check:focus-visible + .plan-option { outline: 3px solid #93C5FD; outline-offset: 2px; }

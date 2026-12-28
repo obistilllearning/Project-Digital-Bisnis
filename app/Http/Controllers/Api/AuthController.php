@@ -27,6 +27,13 @@ class AuthController extends Controller
             return ApiResponse::error(__('Akun Anda dinonaktifkan. Hubungi admin.'), 403);
         }
 
+        if ($user->is_super_admin) {
+            return ApiResponse::error(__('Akun super admin hanya bisa masuk lewat web.'), 403);
+        }
+        if (! $user->tenant?->is_active) {
+            return ApiResponse::error(__('Akun cafe Anda sedang ditangguhkan. Hubungi admin Kasivo.'), 403, code: 'TENANT_SUSPENDED');
+        }
+
         $user->forceFill(['last_login_at' => now(), 'last_login_ip' => $request->ip()])->saveQuietly();
 
         $token = $user->createToken($validated['device_name'] ?? 'mobile')->plainTextToken;

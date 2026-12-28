@@ -2,16 +2,19 @@
 
 namespace App\Models;
 
+use App\Tenancy\BelongsToTenant;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Carbon;
 
 class Tax extends Model
 {
-    use HasFactory;
+    use BelongsToTenant, HasFactory;
 
     const TYPE_PERCENT = 'percent';
+
     const TYPE_RUPIAH = 'rupiah';
 
     const TYPES = [self::TYPE_PERCENT, self::TYPE_RUPIAH];
@@ -80,7 +83,7 @@ class Tax extends Model
     /** live | scheduled | expired | inactive */
     public function status(?\DateTimeInterface $now = null): string
     {
-        $now = $now ? \Illuminate\Support\Carbon::instance($now) : now();
+        $now = $now ? Carbon::instance($now) : now();
 
         if (! $this->active) {
             return 'inactive';

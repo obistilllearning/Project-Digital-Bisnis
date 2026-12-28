@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Tenancy\CurrentTenant;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\ServiceProvider;
@@ -13,7 +14,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Satu instance per request.
+        $this->app->scoped(CurrentTenant::class);
     }
 
     /**

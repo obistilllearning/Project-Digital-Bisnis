@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Tenancy\BelongsToTenant;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,10 +11,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CashSession extends Model
 {
-    use HasFactory;
+    use BelongsToTenant, HasFactory;
 
     const SHIFT_PAGI = 'Pagi';
+
     const SHIFT_SIANG = 'Siang';
+
     const SHIFT_MALAM = 'Malam';
 
     const SHIFTS = [self::SHIFT_PAGI, self::SHIFT_SIANG, self::SHIFT_MALAM];

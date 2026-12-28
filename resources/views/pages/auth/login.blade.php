@@ -45,6 +45,7 @@
                 </div>
                 <button type="submit" class="btn btn-primary w-100 btn-lg">{{ __('Masuk') }}</button>
             </form>
+            <p class="text-center mt-4 mb-0">{{ __('Cafe Anda belum terdaftar?') }} <a href="{{ route('register') }}" class="fw-semibold">{{ __('Daftar sekarang') }}</a></p>
         </div>
     </div>
     <div class="col-lg-6 d-none d-lg-flex align-items-center justify-content-center text-white p-5 auth-hero">

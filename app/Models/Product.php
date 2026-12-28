@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Tenancy\BelongsToTenant;
+use App\Tenancy\PlanLimit;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Product extends Model
 {
-    use HasFactory;
+    use BelongsToTenant, HasFactory;
 
     protected $fillable = [
         'name', 'description', 'price', 'stock', 'category', 'category_id', 'image', 'is_best_seller',
@@ -20,6 +22,11 @@ class Product extends Model
         'stock' => 'integer',
         'is_best_seller' => 'boolean',
     ];
+
+    protected static function booted(): void
+    {
+        static::creating(fn (Product $product) => PlanLimit::check($product, 'max_products', 'produk'));
+    }
 
     /**
      * Catatan: tabel products masih punya kolom teks lama `category` (backward-compat),

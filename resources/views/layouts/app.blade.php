@@ -21,6 +21,7 @@
         @include('components.sidebar')
         <div class="sidebar-overlay"></div>
         <div class="main-content">
+            @include('layouts.partials.subscription-banner')
             @yield('main')
         </div>
         @include('components.footer')

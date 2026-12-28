@@ -28,10 +28,14 @@
             </div>
             <div class="col-6 col-md-2"><button class="btn btn-primary w-100"><i class="fas fa-filter me-1"></i>{{ __('Terapkan') }}</button></div>
             <div class="col-6 col-md-3 d-flex gap-2 justify-content-md-end flex-wrap">
+                @can('export-reports')
                 @foreach (['xlsx' => ['file-excel', 'Excel'], 'csv' => ['file-csv', 'CSV'], 'pdf' => ['file-pdf', 'PDF'], 'print' => ['print', 'Cetak']] as $fmt => [$ic, $lb])
                     <a href="{{ route('reports.inventory', array_merge(request()->except('export'), ['export' => $fmt])) }}" class="btn btn-sm btn-outline-secondary"
                        @if ($fmt === 'print') target="_blank" @endif title="{{ $lb }}"><i class="fas fa-{{ $ic }}"></i></a>
                 @endforeach
+                @else
+                    <span class="small text-muted"><i class="fas fa-lock me-1"></i>{{ __('Export tersedia di paket Basic dan Pro.') }}</span>
+                @endcan
             </div>
         </div>
     </form>

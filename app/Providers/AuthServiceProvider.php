@@ -16,6 +16,7 @@ use App\Policies\ProductPolicy;
 use App\Policies\PromoPolicy;
 use App\Policies\TaxPolicy;
 use App\Policies\UserPolicy;
+use App\Tenancy\CurrentTenant;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -32,5 +33,9 @@ class AuthServiceProvider extends ServiceProvider
         Gate::policy(Tax::class, TaxPolicy::class);
 
         Gate::define('view-reports', fn (User $user) => $user->isAdmin());
+        // Fitur berbayar: export laporan sesuai paket cafe.
+        Gate::define('export-reports', fn (User $user) => $user->isAdmin() && (bool) app(CurrentTenant::class)->get()?->canExport());
+        // Langganan & profil cafe hanya untuk pemilik.
+        Gate::define('manage-subscription', fn (User $user) => $user->isOwner());
     }
 }

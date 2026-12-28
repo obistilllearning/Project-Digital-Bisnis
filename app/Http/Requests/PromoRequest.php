@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\Promo;
+use App\Tenancy\TenantRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -22,7 +23,7 @@ class PromoRequest extends FormRequest
             'name' => ['required', 'string', 'max:100'],
             'type' => ['required', Rule::in(Promo::TYPES)],
             'value' => ['required', 'integer', 'min:0', 'max:100000000'],
-            'code' => ['nullable', 'string', 'max:50', 'regex:/^[A-Z0-9_-]+$/', Rule::unique('promos', 'code')->ignore($this->route('promo'))],
+            'code' => ['nullable', 'string', 'max:50', 'regex:/^[A-Z0-9_-]+$/', TenantRule::unique('promos', 'code')->ignore($this->route('promo'))],
             'min_subtotal' => ['required', 'integer', 'min:0'],
             'starts_at' => ['nullable', 'date'],
             'ends_at' => ['nullable', 'date', 'after_or_equal:starts_at'],

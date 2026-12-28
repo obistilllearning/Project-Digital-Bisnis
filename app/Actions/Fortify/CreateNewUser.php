@@ -2,38 +2,43 @@
 
 namespace App\Actions\Fortify;
 
+use App\Actions\RegisterTenant;
 use App\Models\User;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
 
+/**
+ * Pendaftaran publik = mendaftarkan cafe baru beserta akun pemiliknya.
+ * Akun kasir/admin dibuat oleh owner dari menu Pengguna.
+ */
 class CreateNewUser implements CreatesNewUsers
 {
     use PasswordValidationRules;
+
+    public function __construct(private RegisterTenant $registerTenant) {}
 
     /**
      * @param  array<string, string>  $input
      */
     public function create(array $input): User
     {
-        Validator::make($input, [
-            'name' => ['required', 'string', 'max:255'],
+        $data = Validator::make($input, [
+            'store_name' => ['required', 'string', 'min:3', 'max:100'],
+            'phone' => ['required', 'string', 'max:30', 'regex:/^[0-9+\-\s()]+$/'],
+            'address' => ['nullable', 'string', 'max:255'],
+            'plan' => ['required', Rule::exists('plans', 'slug')],
+            'name' => ['required', 'string', 'min:2', 'max:100'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique(User::class)],
             'password' => $this->passwordRules(),
+        ], [], [
+            'store_name' => 'nama cafe',
+            'phone' => 'nomor telepon',
+            'address' => 'alamat',
+            'plan' => 'paket',
+            'name' => 'nama pemilik',
         ])->validate();
 
-        $data = [
-            'name' => $input['name'],
-            'email' => $input['email'],
-            'password' => $input['password'],
-        ];
-
-        // Kolom `roles` baru ada setelah Step 07.
-        if (Schema::hasColumn('users', 'roles')) {
-            $data['roles'] = 'kasir';
-        }
-
-        return User::create($data);
+        return ($this->registerTenant)($data);
     }
 }

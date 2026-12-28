@@ -6,6 +6,7 @@ use App\Actions\RefundOrder;
 use App\Exports\OrdersExport;
 use App\Models\Order;
 use App\Models\User;
+use App\Tenancy\CurrentTenant;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -107,6 +108,8 @@ class OrderController extends Controller
     public function export(Request $request): BinaryFileResponse
     {
         $this->authorize('viewAny', Order::class);
+
+        abort_unless(app(CurrentTenant::class)->get()->canExport(), 403, __('Export tidak tersedia di paket Anda. Upgrade paket untuk memakainya.'));
 
         // Filter yang sama dengan halaman index + batasan kasir.
         return Excel::download(

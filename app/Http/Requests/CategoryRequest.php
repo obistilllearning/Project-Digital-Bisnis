@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Tenancy\TenantRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class CategoryRequest extends FormRequest
 {
@@ -16,7 +16,7 @@ class CategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'min:2', 'max:100', Rule::unique('categories', 'name')->ignore($this->route('category'))],
+            'name' => ['required', 'string', 'min:2', 'max:100', TenantRule::unique('categories', 'name')->ignore($this->route('category'))],
             'description' => ['nullable', 'string', 'max:500'],
             'icon' => ['nullable', 'string', 'max:50', 'regex:/^[a-z0-9-]+$/'],
             'color' => ['nullable', 'string', 'regex:/^#[0-9A-Fa-f]{6}$/'],

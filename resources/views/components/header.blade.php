@@ -29,7 +29,9 @@
             <ul class="dropdown-menu dropdown-menu-end">
                 <li class="px-3 py-2 small text-muted">{{ $authUser->email }}</li>
                 <li><hr class="dropdown-divider"></li>
+                @unless ($authUser->is_super_admin)
                 <li><a class="dropdown-item" href="{{ route('profile.show') }}"><i class="fas fa-user"></i>{{ __('Profil Saya') }}</a></li>
+                @endunless
                 <li>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

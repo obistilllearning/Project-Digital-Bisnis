@@ -3,8 +3,8 @@
 namespace App\Http\Requests;
 
 use App\Models\Product;
+use App\Tenancy\TenantRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class ProductStoreRequest extends FormRequest
 {
@@ -16,11 +16,11 @@ class ProductStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'min:2', 'max:255', Rule::unique('products', 'name')],
+            'name' => ['required', 'string', 'min:2', 'max:255', TenantRule::unique('products', 'name')],
             'description' => ['nullable', 'string', 'max:1000'],
             'price' => ['required', 'integer', 'min:0', 'max:999999999'],
             'stock' => ['required', 'integer', 'min:0'],
-            'category_id' => ['required', Rule::exists('categories', 'id')],
+            'category_id' => ['required', TenantRule::exists('categories')],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'is_best_seller' => ['boolean'],
         ];
