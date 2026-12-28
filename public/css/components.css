@@ -1,0 +1,13 @@
+/* components.css — komponen bergaya Stisla (section header, card). */
+.section-header {
+    background: #fff; border-radius: 12px; padding: 1.1rem 1.5rem; margin-bottom: 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 4px 8px rgba(0,0,0,.03);
+}
+.section-header h1 { font-size: 1.25rem; font-weight: 700; margin: 0; color: #111827; }
+.section-header .section-header-breadcrumb { font-size: .85rem; color: #6B7280; }
+.card { border: 0; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,.03); margin-bottom: 1.5rem; }
+.card .card-header { background: transparent; border-bottom: 1px solid #F3F4F6; padding: 1rem 1.25rem; font-weight: 600; }
+.dropdown-menu { border: 0; border-radius: .75rem; box-shadow: 0 10px 30px rgba(0,0,0,.1); }
+.dropdown-item { padding: .55rem 1rem; }
+.dropdown-item i { width: 18px; margin-right: .4rem; color: #9CA3AF; }

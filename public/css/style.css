@@ -1,0 +1,74 @@
+/*
+ * style.css — Layout inti bergaya Stisla untuk Bootstrap 5.
+ * Struktur kelas mengikuti Stisla (main-wrapper, main-sidebar, navbar-bg,
+ * main-content, main-footer, section-header) supaya kompatibel dengan materi.
+ * Jangan edit untuk branding — override di app.css / custom.css.
+ */
+:root { --sidebar-width: 250px; --navbar-height: 70px; }
+
+body { background: #F4F6F9; color: #374151; font-size: 14px; }
+a { text-decoration: none; }
+
+.main-wrapper { position: relative; min-height: 100vh; }
+
+/* Navbar */
+.navbar-bg {
+    position: absolute; top: 0; left: 0; right: 0; height: 115px;
+    background: var(--primary-500, #3B82F6); z-index: -1;
+}
+.main-navbar {
+    position: absolute; top: 0; right: 0; left: var(--sidebar-width);
+    height: var(--navbar-height); padding: 0 1.5rem; z-index: 890;
+    display: flex; align-items: center; justify-content: space-between;
+}
+.main-navbar .nav-link { color: #fff; padding: .5rem .75rem; }
+.main-navbar .nav-link:hover { color: rgba(255,255,255,.85); }
+.main-navbar .navbar-title { color: #fff; font-weight: 600; font-size: 1rem; margin: 0; }
+.main-navbar .user-avatar {
+    width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
+    background: #fff; color: var(--primary-700, #1D4ED8);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .8rem;
+}
+
+/* Sidebar */
+.main-sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-width);
+    background: #fff; box-shadow: 0 0 30px rgba(0,0,0,.05); z-index: 880;
+    overflow-y: auto; transition: transform .25s ease;
+}
+.sidebar-brand { height: var(--navbar-height); display: flex; align-items: center; padding: 0 1.5rem; }
+.sidebar-brand a { display: flex; align-items: center; gap: .6rem; }
+.sidebar-brand .header-logo { height: 34px; width: 34px; }
+.sidebar-brand .logo-name { font-size: 1.05rem; letter-spacing: .3px; }
+.sidebar-menu { list-style: none; margin: 0; padding: 0 .75rem 2rem; }
+.sidebar-menu .menu-header {
+    padding: 1.25rem .75rem .5rem; font-size: .7rem; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; color: #9CA3AF;
+}
+.sidebar-menu li a {
+    display: flex; align-items: center; gap: .75rem; height: 44px;
+    padding: 0 .75rem; color: #4B5563; font-weight: 500; border-radius: .5rem;
+}
+.sidebar-menu li a i { width: 20px; text-align: center; color: #9CA3AF; }
+.sidebar-menu li a:hover { background: #F9FAFB; color: #111827; }
+
+/* Content */
+.main-content { padding: calc(var(--navbar-height) + 20px) 1.75rem 3rem calc(var(--sidebar-width) + 1.75rem); min-height: 100vh; }
+.main-footer {
+    padding: 1.25rem 1.75rem 1.25rem calc(var(--sidebar-width) + 1.75rem);
+    display: flex; justify-content: space-between; color: #9CA3AF; font-size: .85rem;
+}
+
+/* Mobile: sidebar jadi off-canvas */
+.sidebar-overlay { display: none; }
+@media (max-width: 1024px) {
+    .main-sidebar { transform: translateX(-100%); }
+    .main-navbar { left: 0; }
+    .main-content, .main-footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+    body.sidebar-show .main-sidebar { transform: translateX(0); }
+    body.sidebar-show .sidebar-overlay {
+        display: block; position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 870;
+    }
+}
+@media (min-width: 1025px) { .main-navbar [data-toggle="sidebar"] { display: none; } }
